@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react"
+import { Blog } from "../../components/Blog/Blog";
 
 export function HomePage() {
 
-    const [data, setData] = useState()
+  const [data, setData] = useState()
 
-    const query = {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            query: `
+//query til at få data ud fra CMS 
+  const query = {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: `
 {
   bloggens(where: {}, stage: PUBLISHED) {
     overskrift
@@ -20,27 +22,40 @@ export function HomePage() {
     }
   }
 }`,
-        }),
-    };
+    }),
+  };
 
-    async function fetchData() {
-        const response = await fetch(import.meta.env.VITE_HYGRAPH_ENDPOINT, query);
-        const data = await response.json();
-        setData(data.data)
-    }
-
-
-
-    useEffect(() => {
-
-        fetchData()
-    }, [])
+  async function fetchData() {
+    const response = await fetch(import.meta.env.VITE_HYGRAPH_ENDPOINT, query);
+    const data = await response.json();
+    setData(data.data)
+  }
 
 
-    console.log(data && data)
 
-    return (
-        <>
-        </>
-    )
+  useEffect(() => {
+
+    fetchData()
+  }, [])
+
+
+  console.log(data && data.bloggens)
+
+  return (
+    <>
+      {data && data.bloggens.map((item) => {
+        
+        return (
+          <>
+            <Blog
+              header={item.overskrift}
+              text={item.richText.html}
+              imgURL={item.billeder.url}
+            />
+
+          </>
+        )
+      })}
+    </>
+  )
 }

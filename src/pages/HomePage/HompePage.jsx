@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Blog } from "../../components/Blog/Blog";
+import {Scroll} from '../../components/Scroll/Scroll';
 
 export function HomePage() {
 
@@ -15,7 +16,7 @@ export function HomePage() {
   bloggens(where: {}, stage: PUBLISHED) {
     overskrift
     richText {
-      html
+      raw
     }
     billeder {
       url
@@ -43,13 +44,14 @@ export function HomePage() {
 
   return (
     <>
+    {data && <Scroll data={data.bloggens}></Scroll>}
       {data && data.bloggens.map((item) => {
         
         return (
           <>
             <Blog
               header={item.overskrift}
-              text={item.richText.html}
+              text={item.richText.raw}
               imgURL={item.billeder.url}
             />
 

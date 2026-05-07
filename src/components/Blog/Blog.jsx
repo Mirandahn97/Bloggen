@@ -1,14 +1,22 @@
 import style from './Blog.module.scss'
+import { RichText } from '@graphcms/rich-text-react-renderer';
 
-export function Blog({imgURL, text, header}) {
+export function Blog({ imgURL, text, header }) {
+
 
 
     return (
-        <div>
+        <div id={header}>
             <h1 className={style.overskrift}>{header}</h1>
-            <div className={style.text} dangerouslySetInnerHTML={{ __html: text }}></div>
+            <RichText className={style.text} content={text} />
             <img className={style.pic} src={imgURL} alt="" />
-
+            <div className={style.aStyle}>
+            <a href="#">Tilbage til toppen</a>
+            </div>
         </div>
     )
 }
+
+
+
+
